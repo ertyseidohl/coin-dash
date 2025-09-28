@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://dh04ydj5v160n"]
+
+[ext_resource type="Texture2D" uid="uid://bd5cdf7kt5ok5" path="res://assets/grass.png" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://b7a7evhdsopmd" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://cu7ywle4y77o6" path="res://scenes/coin.tscn" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://c0scp8d3o7now" path="res://scenes/player.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://wu8mnnh5uay1" path="res://scenes/hud.tscn" id="5_tbgi4"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_sugp2")
+coin_scene = ExtResource("2_jyhfs")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_0wfyh")
+stretch_mode = 1
+
+[node name="GameTimer" type="Timer" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("2_sugp2")]
+
+[node name="HUD" parent="." instance=ExtResource("5_tbgi4")]
+
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]
+[connection signal="hurt" from="Player" to="." method="_on_player_hurt"]
+[connection signal="pickup" from="Player" to="." method="_on_player_pickup"]
+[connection signal="start_game" from="HUD" to="." method="_on_hud_start_game"]
