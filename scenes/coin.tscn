@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://cu7ywle4y77o6"]
+[gd_scene load_steps=16 format=3 uid="uid://cu7ywle4y77o6"]
 
 [ext_resource type="Script" uid="uid://cusfitais4m8f" path="res://scripts/coin.gd" id="1_7cc30"]
 [ext_resource type="Texture2D" uid="uid://d1alqh7qtcsby" path="res://assets/coin/coin-frame-1.png" id="1_425u3"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dc7onvaxf5w3s" path="res://assets/coin/coin-frame-9.png" id="9_4744i"]
 [ext_resource type="Texture2D" uid="uid://dn5iqkv1qk61y" path="res://assets/coin/coin-frame-10.png" id="10_7cayo"]
 [ext_resource type="Texture2D" uid="uid://eofw2syb06yf" path="res://assets/coin/coin-frame-11.png" id="11_ga4si"]
+[ext_resource type="PackedScene" uid="uid://vnwwbjwckhr" path="res://scenes/floating.tscn" id="13_rojmm"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_skl5h"]
 animations = [{
@@ -49,7 +50,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("11_ga4si")
 }],
-"loop": true,
+"loop": false,
 "name": &"default",
 "speed": 12.0
 }]
@@ -67,3 +68,10 @@ sprite_frames = SubResource("SpriteFrames_skl5h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_y87gl")
+
+[node name="Floating" parent="." instance=ExtResource("13_rojmm")]
+
+[node name="ShimmerTimer" type="Timer" parent="."]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="ShimmerTimer" to="." method="_on_shimmer_timer_timeout"]

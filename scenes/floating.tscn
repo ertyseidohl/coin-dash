@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://vnwwbjwckhr"]
+
+[ext_resource type="Script" uid="uid://bgctiy6ej68pn" path="res://scripts/floating.gd" id="1_uhgde"]
+
+[node name="Floating" type="Node"]
+script = ExtResource("1_uhgde")

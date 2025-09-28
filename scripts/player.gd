@@ -1,5 +1,7 @@
 extends Area2D
 
+class_name Player
+
 @export var speed: int
 
 var velocity = Vector2(0, 0)
@@ -34,7 +36,11 @@ func die():
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("coins"):
 		area.pickup()
-		pickup.emit()
+		pickup.emit("coin")
+	elif area.is_in_group("powerups"):
+		area.pickup()
+		pickup.emit("powerup")
 	elif area.is_in_group("obstacles"):
+		print("dead")
 		hurt.emit()
 		die()

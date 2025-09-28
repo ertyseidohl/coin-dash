@@ -16,8 +16,6 @@ func show_message(text: String) -> void:
 func _on_message_timer_timeout() -> void:
 	$Message.hide() # Replace with function body.
 
-
-
 func _on_start_button_pressed() -> void:
 	$MarginContainer2/StartButton.hide()
 	$Message.hide()
